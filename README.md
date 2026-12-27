@@ -23,40 +23,6 @@ before committing.
 - `policy/` — optional command rule examples (not automatically loaded)
 - `CODEX.md.template` — project context template
 
-## QMD Search
-
-QMD provides semantic search across skills, memory, and config docs.
-
-Install:
-
-```bash
-make qmd-install
-```
-
-Typical usage:
-
-```bash
-qmd search "exact term"
-qmd vsearch "conceptual query"
-qmd query "open-ended question" -n 6 --md
-```
-
-Standalone CLI MCP servers are configured in `config.toml`; plugins may package `.mcp.json`. For an
-optional QMD server, use a portable command:
-
-```toml
-[mcp_servers.qmd]
-command = "qmd"
-args = ["mcp"]
-```
-
-For date-specific lookup from conversation digests:
-
-```bash
-~/.codex/scripts/qmd-temporal-recall.py "last Tuesday" "what did I do?" --source both --top 5
-~/.codex/scripts/qmd-temporal-recall.py "2026-02-24" "qmd node mismatch" --source codex
-```
-
 ## Dev Loop (Claude + Codex)
 
 Use a thin orchestrator to automate:

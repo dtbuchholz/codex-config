@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help setup deps config-init hooks-install hooks-verify gitleaks-install qmd-install dev-loop skills-lint compatibility-check review-wrapper-test
+.PHONY: help setup deps config-init hooks-install hooks-verify gitleaks-install dev-loop skills-lint compatibility-check review-wrapper-test
 
 help:
 	@echo "Available targets:"
@@ -10,7 +10,6 @@ help:
 	@echo "  make hooks-install     Install/reinstall Husky git hooks"
 	@echo "  make hooks-verify      Verify expected hook files exist"
 	@echo "  make gitleaks-install  Install gitleaks via Homebrew (macOS)"
-	@echo "  make qmd-install       Install QMD via npm"
 	@echo "  make dev-loop          Run Claude->Codex dev loop (set PROJECT= and SPEC= as needed)"
 	@echo "  make skills-lint       Check skills for legacy Task/AskUserQuestion wording"
 	@echo "  make compatibility-check Validate config, skills, agents, and CLI feature flags (requires uv)"
@@ -36,10 +35,6 @@ hooks-verify:
 gitleaks-install:
 	@command -v brew >/dev/null 2>&1 || (echo "Homebrew not found. Install gitleaks manually." && exit 1)
 	@brew install gitleaks
-
-qmd-install:
-	@command -v npm >/dev/null 2>&1 || (echo "npm not found. Install Node.js/npm first." && exit 1)
-	@npm install -g @tobilu/qmd
 
 dev-loop:
 	@PROJECT_DIR=$${PROJECT:-$$(pwd)}; \
